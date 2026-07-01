@@ -1,0 +1,51 @@
+<div class="rellotge-contenidor">
+  <div id="hora">00:00:00</div>
+  <div id="data">Carregant data...</div>
+</div>
+
+<script>
+function actualitzarRellotge() {
+    const ara = new Date();
+    
+    // Hora en temps real
+    const opcionsHora = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Europe/Madrid' };
+    document.getElementById('hora').innerText = ara.toLocaleTimeString('ca-ES', opcionsHora);
+    
+    // Data en català: dia, mes i any
+    const opcionsData = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' };
+    let dataText = ara.toLocaleDateString('ca-ES', opcionsData);
+    
+    // Posem la primera lletra en majúscula (ex: Divendres...)
+    dataText = dataText.charAt(0).toUpperCase() + dataText.slice(1);
+    document.getElementById('data').innerText = dataText;
+}
+
+// S'executa cada segon
+setInterval(actualitzarRellotge, 1000);
+actualitzarRellotge();
+</script>
+
+<style>
+body {
+    background: transparent; /* Sense fons per acoblar-se a Canva */
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.rellotge-contenidor {
+    text-align: center;
+    color: #222222; /* Color de la lletra (canvia a #ffffff si el vols blanc) */
+}
+#hora {
+    font-size: 100px; /* Mida gegant de l'hora */
+    font-weight: bold;
+    line-height: 1;
+}
+#data {
+    font-size: 28px; /* Mida de la data de sota */
+    margin-top: 15px;
+}
+</style>
